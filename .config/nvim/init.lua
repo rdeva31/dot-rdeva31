@@ -27,6 +27,11 @@ vim.cmd("syntax enable")
 -- Line numbers (absolute). Add `vim.opt.relativenumber = true` for hybrid.
 vim.opt.number = true
 
+-- Search: case-insensitive matching (Vim's `set ic`/ignorecase) and show
+-- matches incrementally as the pattern is typed (`set incsearch`).
+vim.opt.ignorecase = true
+vim.opt.incsearch = true
+
 -- Disable mouse support so the terminal handles selection (drag-to-highlight
 -- and copy work normally). Neovim defaults to mouse="nvi", which intercepts it.
 vim.opt.mouse = ""
