@@ -66,6 +66,13 @@ vim.api.nvim_create_autocmd("VimEnter", {
   end,
 })
 
+-- Treesitter highlighting for any filetype with a parser.
+vim.api.nvim_create_autocmd("FileType", {
+  callback = function(args)
+    pcall(vim.treesitter.start, args.buf)
+  end,
+})
+
 -- Find a tags file in the current directory or any ancestor (walk up to root).
 -- This lets native tag commands (<C-]>, :tag) work from anywhere in the tree.
 vim.opt.tags = { "./tags", "tags;/" }
@@ -266,4 +273,11 @@ require("lazy").setup({
   install = { colorscheme = { "habamax" } },
   -- automatically check for plugin updates
   checker = { enabled = true },
+  -- Keep the distro's treesitter parser dir, which lazy's rtp reset drops.
+  performance = {
+    rtp = {
+      paths = vim.tbl_map(function(p) return vim.fn.fnamemodify(p, ":h") end,
+        vim.api.nvim_get_runtime_file("parser", true)),
+    },
+  },
 })
